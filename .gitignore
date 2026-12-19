@@ -1,0 +1,21 @@
+# Compiled & build outputs
+backend/target/
+backend/${project.build.directory}/
+frontend/dist/
+frontend/node_modules/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & local env
+*.log
+.env
+.env.local
+
+# Private Aadhaar document uploads
+backend/uploads/
+uploads/
