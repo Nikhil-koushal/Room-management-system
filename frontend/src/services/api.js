@@ -9,7 +9,8 @@
  *   upgraded to an HttpOnly session cookie or short-lived token flow.
  */
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+const RAW_API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+export const API_BASE_URL = RAW_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8080' : '');
 const SESSION_KEY = 'rms_session_auth';
 
 let inMemoryAuthHeader = null;
@@ -128,7 +129,7 @@ export async function apiRequest(path, options = {}) {
       body: body !== undefined ? (isFormData ? body : JSON.stringify(body)) : undefined
     });
   } catch {
-    throw new ApiError(0, 'Unable to reach backend server at http://localhost:8080.');
+    throw new ApiError(0, 'Unable to reach the backend server. Please check your connection and try again.');
   }
 
   const data = await parseBody(response);
@@ -156,7 +157,7 @@ export async function apiFetchBlob(path) {
   try {
     response = await fetch(`${API_BASE_URL}${path}`, { method: 'GET', headers });
   } catch {
-    throw new ApiError(0, 'Unable to reach backend server at http://localhost:8080.');
+    throw new ApiError(0, 'Unable to reach the backend server. Please check your connection and try again.');
   }
 
   if (!response.ok) {
